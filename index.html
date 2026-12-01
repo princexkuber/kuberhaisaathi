@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कुबेर है साथी - आपका अपना डिजिटल सहायक</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        h1 {
+            font-size: 2rem;
+            color: #0d47a1;
+            margin-bottom: 8px;
+        }
+        p.subtitle {
+            font-size: 1.2rem;
+            color: #444;
+        }
+        .main-container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        /* बड़ा माइक बटन */
+        .mic-box {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        #mic-btn {
+            background-color: #1565c0;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 22px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 6px 15px rgba(21, 101, 192, 0.3);
+            transition: background 0.3s;
+        }
+        #mic-btn.listening {
+            background-color: #d32f2f;
+            animation: pulse 1.2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        #status-text {
+            margin-top: 15px;
+            font-size: 1.25rem;
+            color: #333;
+            font-weight: 500;
+        }
+        #reply-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            color: #0d47a1;
+            display: none;
+            line-height: 1.5;
+        }
+        /* त्वरित सुविधा बटन */
+        .grid-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .card-btn {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 22px 15px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #222;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        }
+        .card-btn:active {
+            background: #e8eaf6;
+        }
+        /* SOS आपातकालीन बटन */
+        .sos-btn {
+            background-color: #c62828;
+            color: white;
+            border: none;
+            border-radius: 16px;
+            padding: 20px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            box-shadow: 0 4px 12px rgba(198, 40, 40, 0.3);
+        }
+        footer {
+            margin-top: auto;
+            padding-top: 25px;
+            font-size: 1rem;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🙏 कुबेर है साथी</h1>
+        <p class="subtitle">बोलकर बात करें और मदद पाएं (45+ विशेष सहायता)</p>
+    </header>
+
+    <div class="main-container">
+        <!-- बोलने वाला सेक्शन -->
+        <div class="mic-box">
+            <button id="mic-btn" onclick="startListening()">🎤 दबाएं और बोलें</button>
+            <p id="status-text">नीला बटन दबाकर अपनी बात हिंदी में बोलें</p>
+            <div id="reply-box"></div>
+        </div>
+
+        <!-- आसान सुविधाएं -->
+        <div class="grid-buttons">
+            <button class="card-btn" onclick="speakMessage('आज का दिन शुभ हो। समय पर पानी पीते रहें और अपनी दवाई न भूलें।')">💊 दवाई और सेहत</button>
+            <button class="card-btn" onclick="speakMessage('अकेलापन महसूस न करें। आप मुझसे समय, तारीख या कोई भी अच्छी बात पूछ सकते हैं।')">💬 मन की बात</button>
+            <button class="card-btn" onclick="tellTime()">🕒 समय और तारीख</button>
+            <button class="card-btn" onclick="speakMessage('सुबह 10 मिनट टहलना और गहरी सांस लेना सेहत के लिए सबसे अच्छा व्यायाम है।')">🧘 सरल योग</button>
+        </div>
+
+        <!-- आपातकालीन कॉल बटन -->
+        <a href="tel:112" class="sos-btn">🚨 आपातकालीन मदद (112 कॉल)</a>
+    </div>
+
+    <footer>
+        निर्माता: कुबेर सिंह कुशवाहा | सबके लिए सरल तकनीक
+    </footer>
+
+    <script>
+        const micBtn = document.getElementById('mic-btn');
+        const statusText = document.getElementById('status-text');
+        const replyBox = document.getElementById('reply-box');
+
+        // बोलकर जवाब देने का फंक्शन
+        function speakMessage(text) {
+            replyBox.style.display = 'block';
+            replyBox.innerText = text;
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'hi-IN';
+                utterance.rate = 0.9; // थोड़ा धीमा और स्पष्ट बोलने के लिए
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // समय और तारीख बताने का फंक्शन
+        function tellTime() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
+            const dateStr = now.toLocaleDateString('hi-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+            speakMessage(`अभी समय हुआ है ${timeStr}, और आज ${dateStr} है।`);
+        }
+
+        // आवाज़ सुनने का फंक्शन (Speech Recognition)
+        function startListening() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert("माफ़ करें, आपका ब्राउज़र वॉयस सपोर्ट नहीं करता। कृपया Google Chrome का उपयोग करें।");
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'hi-IN';
+            recognition.interimResults = false;
+
+            recognition.onstart = function() {
+                micBtn.classList.add('listening');
+                micBtn.innerText = "👂 सुन रहा हूँ... बोलिए";
+                statusText.innerText = "आपकी आवाज़ सुनी जा रही है...";
+            };
+
+            recognition.onresult = function(event) {
+                const userSpeech = event.results[0][0].transcript.toLowerCase();
+                statusText.innerText = `आपने कहा: "${userSpeech}"`;
+                handleResponse(userSpeech);
+            };
+
+            recognition.onerror = function() {
+                statusText.innerText = "आवाज़ साफ़ नहीं सुनाई दी। कृपया फिर से बटन दबाएं।";
+            };
+
+            recognition.onend = function() {
+                micBtn.classList.remove('listening');
+                micBtn.innerText = "🎤 दबाएं और बोलें";
+            };
+
+            recognition.start();
+        }
+
+        // सवालों के जवाब तय करना
+        function handleResponse(speech) {
+            if (speech.includes('समय') || speech.includes('टाइम') || speech.includes('बजे')) {
+                tellTime();
+            } else if (speech.includes('दवाई') || speech.includes('तबीयत') || speech.includes('सेहत')) {
+                speakMessage("अपनी नियमित दवाई समय पर लें और पर्याप्त पानी पिएं। यदि तबीयत ज़्यादा खराब लगे तो तुरंत परिवार को फोन करें।");
+            } else if (speech.includes('कैसे हो') || speech.includes('नमस्ते') || speech.includes('प्रणाम')) {
+                speakMessage("नमस्ते! मैं बिल्कुल ठीक हूँ। बताइए, आज मैं आपकी क्या मदद कर सकता हूँ?");
+            } else if (speech.includes('अकेला') || speech.includes('उदास') || speech.includes('बोर')) {
+                speakMessage("आप बिल्कुल अकेले नहीं हैं। मैं हमेशा यहाँ हूँ। आप चाहें तो पुराने गाने सुन सकते हैं या मुझसे बातें कर सकते हैं।");
+            } else {
+                speakMessage(`आपने कहा: ${speech}। मैं अभी सीख रहा हूँ, जल्द ही आपके हर सवाल का जवाब दे पाऊंगा।`);
+            }
+        }
+    </script>
+
+</body>
+</html>
